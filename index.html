@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Delivery Tracking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f7;
+      padding: 20px;
+    }
+
+    .card {
+      max-width: 520px;
+      margin: auto;
+      background: white;
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 0;
+    }
+
+    .info {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ccc;
+    }
+
+    .step.active .dot {
+      background: #28a745;
+    }
+
+    .step span {
+      font-size: 15px;
+    }
+
+    .date {
+      font-size: 12px;
+      color: #888;
+      margin-left: auto;
+    }
+
+    .map {
+      margin-top: 20px;
+      height: 160px;
+      background: #e6e6e6;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Delivery Tracking</h2>
+
+  <div class="info">
+    <strong>Order ID:</strong> <span id="orderId"></span><br/>
+    <strong>Driver:</strong> <span id="driverName"></span>
+  </div>
+
+  <div class="timeline">
+    <div class="step" id="prep">
+      <div class="dot"></div>
+      <span>Order Preparing</span>
+      <div class="date" id="prepDate"></div>
+    </div>
+
+    <div class="step" id="transit">
+      <div class="dot"></div>
+      <span>In Transit</span>
+      <div class="date" id="transitDate"></div>
+    </div>
+
+    <div class="step" id="delivered">
+      <div class="dot"></div>
+      <span>Delivered</span>
+      <div class="date" id="deliveredDate"></div>
+    </div>
+  </div>
+
+  <div class="map">
+    Driver location updates periodically
+  </div>
+
+  <div class="footer">
+    Local delivery tracking
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+
+  const orderId = params.get("order") || "ORD-1001";
+  const driver = params.get("driver") || "Local Driver";
+  const startDateParam = params.get("start") || new Date().toISOString().split("T")[0];
